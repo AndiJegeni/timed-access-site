@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBWAY ACCESS — Timed Entry</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ENTRY GATE SCREEN -->
+  <div id="screen-entry" class="screen active">
+    <div class="station-header">
+      <div class="line-badge">S</div>
+      <span class="station-name">STATION ENTRANCE</span>
+    </div>
+    <div class="gate-wrap">
+      <div class="turnstile" id="turnstile-entry">
+        <div class="bar bar-1"></div>
+        <div class="bar bar-2"></div>
+        <div class="bar bar-3"></div>
+        <div class="hub"></div>
+      </div>
+    </div>
+    <h1 class="headline">TAP TO ENTER</h1>
+    <p class="subtext">You have <strong>4 minutes</strong> of access.<br/>Use them wisely.</p>
+    <button class="tap-btn" id="btn-enter">TAP CARD</button>
+    <div class="disclaimer">Session tracked per device. Cooldown applies after each ride.</div>
+  </div>
+
+  <!-- ACTIVE SESSION SCREEN -->
+  <div id="screen-session" class="screen">
+    <div class="session-top-bar">
+      <div class="line-badge small">S</div>
+      <span class="session-label">RIDE IN PROGRESS</span>
+      <div class="timer-wrap">
+        <span class="timer-label">TIME LEFT</span>
+        <span id="timer-display" class="timer-display">4:00</span>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-bar" id="progress-bar"></div>
+      <div class="progress-train" id="progress-train">🚇</div>
+    </div>
+
+    <div class="content-area">
+      <div class="welcome-board">
+        <h2>WELCOME ABOARD</h2>
+        <p>This is your station. Look around. Read the walls. The clock is running.</p>
+      </div>
+
+      <div class="info-cards">
+        <div class="card">
+          <div class="card-icon">🗺</div>
+          <h3>You Are Here</h3>
+          <p>A website that respects your time — and limits it. Come back after your cooldown for another ride.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⏱</div>
+          <h3>4 Minutes</h3>
+          <p>That's all you get per session. Make it count. Then step off the train and let others ride.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <h3>Cooldown Period</h3>
+          <p>After your session ends, there's a 10-minute cooldown before you can tap back in.</p>
+        </div>
+      </div>
+
+      <div class="notice-board">
+        <div class="notice-header">[ SYSTEM NOTICE ]</div>
+        <p>Your session data is stored locally on this device. No account needed. No tracking. Just time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCKED OUT SCREEN -->
+  <div id="screen-locked" class="screen">
+    <div class="station-header">
+      <div class="line-badge red">!</div>
+      <span class="station-name">ACCESS RESTRICTED</span>
+    </div>
+    <div class="gate-wrap">
+      <div class="turnstile locked" id="turnstile-locked">
+        <div class="bar bar-1"></div>
+        <div class="bar bar-2"></div>
+        <div class="bar bar-3"></div>
+        <div class="hub"></div>
+        <div class="lock-x">✕</div>
+      </div>
+    </div>
+    <h1 class="headline red">END OF THE LINE</h1>
+    <p class="subtext">Your session has expired.<br/>Wait for your cooldown to finish.</p>
+    <div class="cooldown-wrap">
+      <span class="cooldown-label">NEXT RIDE IN</span>
+      <span id="cooldown-display" class="cooldown-display">10:00</span>
+    </div>
+    <div class="disclaimer">Stay on the platform. The next train arrives soon.</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
